@@ -33,7 +33,7 @@ export default function BranchSelector() {
           <option value="global">Global HQ</option>
           {branches.map((branch) => (
             <option key={branch.id} value={branch.id}>
-              {branch.name} — {branch.city}
+              {branch.city && branch.city !== branch.name ? `${branch.name} — ${branch.city}` : branch.name}
             </option>
           ))}
         </select>

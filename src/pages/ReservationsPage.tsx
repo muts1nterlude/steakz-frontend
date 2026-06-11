@@ -155,7 +155,7 @@ export default function ReservationsPage() {
               >
                 <option value="">Select branch</option>
                 {branches.map((branch) => (
-                  <option key={branch.id} value={branch.id}>{branch.name} — {branch.city}</option>
+                  <option key={branch.id} value={branch.id}>{branch.city && branch.city !== branch.name ? `${branch.name} — ${branch.city}` : branch.name}</option>
                 ))}
               </select>
             </label>
