@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
 import api, { getAxiosErrorMessage } from '../api/axios';
 import Alert from '../components/Alert';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -23,7 +24,17 @@ function statusTone(status: StaffMember['status']) {
 export default function BranchStaffPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  
+  const { user, activeBranchId } = useAuth();
+
+  // When a global user switches branch in the selector, follow it
+  const isGlobalUser = user?.role === 'ADMIN' || user?.role === 'HQ_MANAGER';
+  useEffect(() => {
+    if (isGlobalUser && activeBranchId && id && activeBranchId !== id) {
+      navigate(`/branch-staff/${activeBranchId}`, { replace: true });
+    }
+  }, [activeBranchId, id, isGlobalUser, navigate]);
+
+
   // Core Personnel States
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [loading, setLoading] = useState(true);

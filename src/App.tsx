@@ -104,8 +104,10 @@ function AppLayout({ children }: { children: ReactNode }) {
     navigate('/login');
   };
 
-  const staffBranchId = user?.branchId ?? activeBranchId;
   const isManager = user?.role === 'ADMIN' || user?.role === 'HQ_MANAGER' || user?.role === 'BRANCH_MANAGER';
+  const isGlobalUser = user?.role === 'ADMIN' || user?.role === 'HQ_MANAGER';
+  // Global users follow the branch selector; branch staff are pinned to their own branch
+  const staffBranchId = isGlobalUser ? (activeBranchId ?? user?.branchId) : user?.branchId;
 
   return (
     <div className="h-screen flex flex-col bg-bg-nude-canvas text-text-main antialiased overflow-hidden">
