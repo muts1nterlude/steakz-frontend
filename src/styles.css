@@ -1,0 +1,485 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* 1. Global Custom Theme Design Tokens (Tailwind v4 Native Theme Interface)  */
+/* -------------------------------------------------------------------------- */
+@theme {
+  --color-bg-nude-canvas: #faf7f2;
+  --color-bg-nude-card: #ffffff;
+  --color-bg-nude-sidebar: #f4eee4;
+  --color-brand-warm: #dfd5c6;
+  --color-brand-accent: #7a6b58;
+  --color-brand-gold: #c5a059;
+  --color-brand-red: #8b0000;
+  --color-text-main: #2b2724;
+  --color-text-muted: #756d64;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+:root {
+  --color-bg-nude-canvas: #faf7f2;
+  --color-bg-nude-card: #ffffff;
+  --color-bg-nude-sidebar: #f4eee4;
+  --color-brand-warm: #dfd5c6;
+  --color-brand-accent: #7a6b58;
+  --color-brand-gold: #c5a059;
+  --color-brand-red: #8b0000;
+  --color-text-main: #2b2724;
+  --color-text-muted: #756d64;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Base Canvas Layer Settings                                              */
+/* -------------------------------------------------------------------------- */
+body {
+  background-color: var(--color-bg-nude-canvas);
+  color: var(--color-text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Base HTML Tag Polish to match Minimalist warm Palette */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-main);
+  font-family: var(--font-serif), serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-brand-accent);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.9;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Structural Layout & Utility Classes (Stacking Engines)                   */
+/* -------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    flex-direction: row;
+  }
+}
+
+/* Unified Vertical Layout Flow engine found in your subpages */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Modern Minimalist Warm Card Surfaces */
+.card {
+  background-color: var(--color-bg-nude-card);
+  border: 1px solid rgba(223, 213, 198, 0.6); /* --color-brand-warm with transparency */
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* Page Headers */
+.page-header {
+  border-bottom: 1px solid rgba(223, 213, 198, 0.4);
+  padding-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.875rem;
+  font-family: serif;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Legacy UI Component Style System Map                                   */
+/* -------------------------------------------------------------------------- */
+
+/* Buttons System */
+.button {
+  inline-size: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  border: 1px solid transparent;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+  transition: background-color 150ms;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background-color: var(--color-brand-warm);
+}
+
+.button-primary {
+  background-color: var(--color-brand-accent);
+  color: #ffffff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: #635645;
+}
+
+.button-secondary {
+  background-color: transparent;
+  border-color: var(--color-brand-warm);
+  color: var(--color-text-main);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background-color: rgba(244, 238, 228, 0.4);
+}
+
+/* Pills & Tags System */
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--color-bg-nude-sidebar);
+  color: var(--color-brand-accent);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 213, 198, 0.5);
+}
+
+/* Pagination Nav Layer */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 1rem 0;
+}
+
+/* Alerts System */
+.app-alert {
+  padding: 0.875rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+}
+
+.app-alert--info {
+  background-color: var(--color-bg-nude-sidebar);
+  color: var(--color-brand-accent);
+  border-color: var(--color-brand-warm);
+}
+
+.app-alert--success {
+  background-color: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.app-alert--error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-color: #fee2e2;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Dynamic Application Feedback States                                    */
+/* -------------------------------------------------------------------------- */
+
+/* Empty / Fallback Presentation Wrappers */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  background-color: var(--color-bg-nude-card);
+  border: 1px dashed var(--color-brand-warm);
+  border-radius: 0.5rem;
+}
+
+.empty-state h2 {
+  font-family: serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-style: normal;
+}
+
+/* Loading Layout Engines */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.loading-spinner {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 2px solid var(--color-brand-warm);
+  border-block-start-color: var(--color-brand-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Strict Form Interaction Micro-Animations                                */
+/* -------------------------------------------------------------------------- */
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--color-brand-accent) !important;
+  box-shadow: 0 0 0 1px var(--color-brand-accent) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. Luxury Animations & Visual Polish                                        */
+/* -------------------------------------------------------------------------- */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Scroll-reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children delays */
+.reveal:nth-child(2) { transition-delay: 0.08s; }
+.reveal:nth-child(3) { transition-delay: 0.16s; }
+.reveal:nth-child(4) { transition-delay: 0.24s; }
+
+/* ── Button press feel ── */
+.button,
+button:not(:disabled) {
+  transition: background-color 0.18s ease,
+              border-color 0.18s ease,
+              color 0.18s ease,
+              transform 0.12s ease,
+              box-shadow 0.18s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ── Card hover lift ── */
+.card-lift {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(43, 39, 36, 0.10);
+}
+
+/* ── Image zoom on hover ── */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* ── Gold shimmer on brand text ── */
+@keyframes goldShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-gold) 0%,
+    #f0d080 40%,
+    var(--color-brand-gold) 60%,
+    #b08e4f 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShimmer 3.5s linear infinite;
+}
+
+/* ── Nav link + active state ── */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background-color: var(--color-brand-gold);
+  border-radius: 0 3px 3px 0;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-link.active {
+  background-color: rgba(197, 160, 89, 0.1);
+  color: var(--color-brand-gold);
+  font-weight: 600;
+}
+
+.nav-link.active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* ── Toast animations ── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%) scale(0.92); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(100%) scale(0.92); }
+}
+
+.toast-enter {
+  animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-exit {
+  animation: toastOut 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* ── Auto-refresh pulse dot ── */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand-gold);
+  animation: pulseDot 2s ease-in-out infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Page fade-in on mount ── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: pageFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Sidebar brand glow ── */
+.sidebar-brand {
+  position: relative;
+}
+
+.sidebar-brand::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 8px;
+  background: radial-gradient(circle at center, rgba(197, 160, 89, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Luxury card border gradient ── */
+.card-gold-border {
+  position: relative;
+  background: white;
+  border-radius: 1.5rem;
+}
+
+.card-gold-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(197,160,89,0.4), rgba(223,213,198,0.3), rgba(197,160,89,0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Smooth loading spinner upgrade ── */
+.loading-spinner {
+  border-width: 3px;
+  border-block-start-color: var(--color-brand-gold);
+  animation: spin 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+/* ── Input focus glow ── */
+input, select, textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  background-color: white !important;
+}
